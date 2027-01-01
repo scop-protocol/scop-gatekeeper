@@ -1,0 +1,28 @@
+# Local development Solid Pod for the SCOP Gatekeeper.
+#
+# Starts the Community Solid Server (CSS) on http://localhost:3000 with
+# file-backed storage in ./css-data (git-ignored). Use it to host a test
+# Principal WebID, a local Solid-OIDC test IdP, and /profile/gatekeeper.json.
+#
+# NOTE: SCOP requires TLS 1.3 on every production endpoint. Plain HTTP here is
+# for local development only; terminate TLS in front of both services (or use
+# a locally trusted certificate) when exercising the full DPoP flow.
+services:
+  css:
+    image: solidproject/community-server:7
+    container_name: scop-css
+    command:
+      - "-c"
+      - "@css:config/file.json"
+      - "-f"
+      - "/data"
+      - "-p"
+      - "3000"
+      - "-b"
+      - "http://localhost:3000/"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./css-data:/data
+    restart: unless-stopped
+
